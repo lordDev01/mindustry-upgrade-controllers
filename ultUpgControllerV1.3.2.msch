@@ -654,4 +654,322 @@ op add @counter @counter loaderSel
 set returnedSupport support1
 set returnedStuck.tt stuck.unit1
 set returnedDest.tt dest.tt1
-set @counter retur
+set @counter return
+set returnedSupport support2
+set returnedStuck.tt stuck.unit2
+set returnedDest.tt dest.tt2
+set @counter return
+set returnedSupport support3
+set returnedStuck.tt stuck.unit3
+set returnedDest.tt dest.tt3
+set @counter return
+set returnedSupport support4
+set returnedStuck.tt stuck.unit4
+set returnedDest.tt dest.tt4
+set @counter return
+set returnedSupport support5
+set returnedStuck.tt stuck.unit5
+set returnedDest.tt dest.tt5
+set @counter return
+set returnedSupport support6
+set returnedStuck.tt stuck.unit6
+set returnedDest.tt dest.tt6
+set @counter return
+set returnedSupport support7
+set returnedStuck.tt stuck.unit7
+set returnedDest.tt dest.tt7
+set @counter return
+set returnedSupport support8
+set returnedStuck.tt stuck.unit8
+set returnedDest.tt dest.tt8
+set @counter return
+set returnedSupport support9
+set returnedStuck.tt stuck.unit9
+set returnedDest.tt dest.tt9
+set @counter return
+set returnedSupport support10
+set returnedStuck.tt stuck.unit10
+set returnedDest.tt dest.tt10
+set @counter return
+set returnedSupport support11
+set returnedStuck.tt stuck.unit11
+set returnedDest.tt dest.tt11
+set @counter return
+set returnedSupport support12
+set returnedStuck.tt stuck.unit12
+set returnedDest.tt dest.tt12
+set @counter return
+set returnedSupport support13
+set returnedStuck.tt stuck.unit13
+set returnedDest.tt dest.tt13
+set @counter return
+end
+ubind returnedSupport
+jump 733 equal @unit null
+sensor dead @unit @dead
+jump 733 equal dead true
+sensor ctrld @unit @controlled
+jump 729 greaterThanEq ctrld 2
+jump 733 equal ctrld 0
+sensor hisFlag @unit @flag
+jump 860 equal hisFlag ff1
+jump 727 notEqual hisFlag ff
+ubind returnedStuck.tt
+jump 733 equal @unit null
+sensor dead @unit @dead
+jump 733 equal dead true
+sensor ctrld @unit @controlled
+jump 733 greaterThanEq ctrld 2
+sensor hisFlag @unit @flag
+jump 734 notEqual hisFlag ff2
+sensor returnedType @unit @type
+jump 733 notEqual returnedType upgraderType
+jump 804 always ctrld 1
+set prevtt.flag hisFlag
+jump 733 always ctrld 1
+ubind upgraderType
+jump 859 equal @unit null
+sensor payloadSize @unit @size
+jump 735 always uflag ff
+set returnedStuck.tt thisStuck
+sensor payloadSize returnedStuck.tt @size
+jump 859 equal check.once true
+set loaderType @mega
+jump 742 lessThan payloadSize 2.5
+set loaderType @quad
+jump 741 lessThan payloadSize 4.5
+set loaderType @oct
+jump 859 equal returnedStuck.tt null
+op add return @counter 1
+op add @counter @counter 1
+jump 772 always payloadSize 4.5
+op mul loaderSel 2 unitIndex
+op add @counter @counter loaderSel
+set prevStored support1
+set @counter return
+set prevStored support2
+set @counter return
+set prevStored support3
+set @counter return
+set prevStored support4
+set @counter return
+set prevStored support5
+set @counter return
+set prevStored support6
+set @counter return
+set prevStored support7
+set @counter return
+set prevStored support8
+set @counter return
+set prevStored support9
+set @counter return
+set prevStored support10
+set @counter return
+set prevStored support11
+set @counter return
+set prevStored support12
+set @counter return
+set prevStored support13
+ubind prevStored
+jump 780 equal @unit null
+sensor dead @unit @dead
+jump 780 equal dead 1
+sensor ctrld @unit @controlled
+jump 780 greaterThanEq ctrld 2
+sensor returnedType @unit @type
+jump 799 equal returnedType loaderType
+set fi3 null
+ubind loaderType
+jump 785 notEqual fi3 null
+set fi3 @unit
+jump 790 always fi1 null
+sensor fi3Dead fi3 @dead
+jump 789 equal fi3Dead false
+set fi3 null
+jump 859 always fi1 null
+jump 859 equal @unit fi3
+sensor ctrld @unit @controlled
+jump 781 greaterThanEq ctrld 2
+jump 794 equal ctrld 1
+ucontrol flag 0 0 0 0 0
+sensor uflag @unit @flag
+jump 797 equal prevtt.flag 0
+jump 781 equal uflag prevtt.flag
+jump 781 notEqual uflag 0
+ucontrol flag ff 0 0 0 0
+set storeDest link
+set storeLoad @unit
+set storePayload thisStuck
+op add return @counter 1
+op add @counter @counter 1
+jump 860 always x false
+op mul loaderSel 4 unitIndex
+op add @counter @counter loaderSel
+set support1 storeLoad
+set stuck.unit1 storePayload
+set dest.tt1 storeDest
+set @counter return
+set support2 storeLoad
+set stuck.unit2 storePayload
+set dest.tt2 storeDest
+set @counter return
+set support3 storeLoad
+set stuck.unit3 storePayload
+set dest.tt3 storeDest
+set @counter return
+set support4 storeLoad
+set stuck.unit4 storePayload
+set dest.tt4 storeDest
+set @counter return
+set support5 storeLoad
+set stuck.unit5 storePayload
+set dest.tt5 storeDest
+set @counter return
+set support6 storeLoad
+set stuck.unit6 storePayload
+set dest.tt6 storeDest
+set @counter return
+set support7 storeLoad
+set stuck.unit7 storePayload
+set dest.tt7 storeDest
+set @counter return
+set support8 storeLoad
+set stuck.unit8 storePayload
+set dest.tt8 storeDest
+set @counter return
+set support9 storeLoad
+set stuck.unit9 storePayload
+set dest.tt9 storeDest
+set @counter return
+set support10 storeLoad
+set stuck.unit10 storePayload
+set dest.tt10 storeDest
+set @counter return
+set support11 storeLoad
+set stuck.unit11 storePayload
+set dest.tt11 storeDest
+set @counter return
+set support12 storeLoad
+set stuck.unit12 storePayload
+set dest.tt12 storeDest
+set @counter return
+set support13 storeLoad
+set stuck.unit13 storePayload
+set dest.tt13 storeDest
+set @counter return
+end
+ubind returnedStuck.tt
+jump 859 equal @unit null
+sensor NaN.FlagReturnCheck.min @unit @flag
+jump 859 notEqual NaN.FlagReturnCheck.min ff2
+ucontrol unbind 0 0 0 0 0
+ubind returnedSupport
+sensor payloadType returnedSupport @payloadType
+jump 925 equal payloadType upgraderType
+jump 909 equal payloadType null
+sensor destAngle returnedDest.tt @rotation
+sensor dx returnedDest.tt @x
+sensor dy returnedDest.tt @y
+jump 874 equal defaultDrop 0
+jump 876 always defaultDrop false
+op land dropping dropx dropy
+jump 883 equal dropping true
+op mul theta destAngle 90
+op cos ∆x theta 90
+op sin ∆y theta 90
+op mul ∆x ∆x defaultDropDist
+op add dropx ∆x dx
+op mul ∆y ∆y defaultDropDist
+op add dropy ∆y dy
+ucontrol within dropx dropy safeDropZoneRadius s 0
+set dropTry.tt false
+jump 889 equal s true
+ucontrol move dropx dropy 5 s 0
+ucontrol payDrop 0 0 0 0 0
+jump 892 always s true
+ucontrol payDrop 0 0 0 0 0
+ucontrol flag ff1 dy 0 0 0
+set dropTry.tt true
+jump 895 greaterThan unitDropAttempts.tt 2
+op add unitDropAttempts.tt unitDropAttempts.tt 1
+jump 860 always payloadType null
+jump 907 notEqual dropTry.tt true
+op add Droptt.time @time 555
+sensor unit.ttdropx @unit @x
+sensor unit.ttdropy @unit @y
+ucontrol move dx dy 5 s 0
+ucontrol payDrop dx dy 5 s 0
+sensor loadtt.type returnedSupport @payloadType
+jump 907 equal loadtt.type upgraderType
+jump 907 equal loadtt.type null
+jump 897 greaterThan Droptt.time @time
+ucontrol move unit.ttdropx unit.ttdropy 5 s 0
+ucontrol payDrop 0 0 0 0 0
+set unitDropAttempts.tt 0
+jump 859 always payloadType null
+sensor px returnedStuck.tt @x
+sensor py returnedStuck.tt @y
+sensor returnedType returnedStuck.tt @type
+jump 907 notEqual returnedType upgraderType
+op land firstMove px py
+jump 859 equal firstMove 0
+ucontrol within px py 1.2 unitTakeWithin 0
+jump 920 equal unitTakeWithin true
+ucontrol move px py 0 0 0
+ucontrol flag ff dy 0 0 0
+jump 859 always unitTakeWithin true
+ucontrol payTake true dy 0 0 0
+sensor payloadCount returnedSupport @payloadCount
+jump 859 lessThanEq payloadCount 0
+ucontrol flag ff1 dy 0 0 0
+jump 860 always payloadCount 0
+sensor dx returnedDest.tt @x
+sensor dy returnedDest.tt @y
+sensor use returnedDest.tt @payloadCount
+op land firstMove dx dy
+jump 859 equal firstMove 0
+ucontrol within dx dy distToDropStuckUnits unitDropWithin 0
+jump 936 equal unitDropWithin true
+op sub distToDropStuckUnits.approach.halt distToDropStuckUnits 1.225
+ucontrol approach dx dy distToDropStuckUnits.approach.halt unitDropWithin 0
+ucontrol flag ff1 dy 1.7 unitDropWithin 0
+jump 859 always unitTakeWithin true
+jump 932 greaterThanEq use 1
+ucontrol payDrop dx dy 1.7 unitDropWithin 0
+ucontrol itemDrop returnedDest 99999 0 0 0
+sensor destPayloadCount returnedDest.tt @payloadCount
+jump 859 lessThanEq destPayloadCount 0
+ucontrol flag ff dy 1.7 unitDropWithin 0
+jump 859 always unitTakeWithin true
+set storeLoad null
+set storePayload null
+set storeDest null
+set firstFactory null
+jump 955 equal taxi.Index.cleared true
+set unitIndex -1
+set return @counter
+jump 953 lessThan unitIndex 12
+set taxi.Index.cleared true
+jump 955 always unitIndex 13
+op add unitIndex unitIndex 1
+jump 295 always taxi.Index.cleared true
+jump 963 equal air.Index.cleared true
+set unitIndex -1
+set return @counter
+jump 961 lessThan unitIndex 12
+set air.Index.cleared true
+jump 963 always unitIndex 13
+op add unitIndex unitIndex 1
+jump 805 always unitIndex 13
+jump 973 equal payenter.Index.cleared true
+set unitIndex -1
+set storeNoTaxiPayload null
+set noTaxiLink.dist null
+set return @counter
+jump 971 lessThan unitIndex 12
+set payenter.Index.cleared true
+jump 973 always unitIndex 12
+op add unitIndex unitIndex 1
+jump 537 always MadeBylorD Version1.3
+set prev.unitBase unitBase
+end
